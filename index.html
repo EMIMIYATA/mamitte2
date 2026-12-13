@@ -833,7 +833,7 @@ function loginUI(){
   return new Promise(function(done){
     var email='';
     function s1(msg){
-      frame('<h1 class="mc-h">マミッテ</h1><p class="mc-p">メールアドレスに、確認コードを送ります。<br>パスワードは、いりません。</p>'+
+      frame('<h1 class="mc-h mm-wordmark">Mamitte</h1><p class="mc-p">メールアドレスに、確認コードを送ります。<br>パスワードは、いりません。</p>'+
         '<label class="mc-l" for="mcem">メールアドレス</label><input id="mcem" class="mc-in" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="example@mail.com" value="'+H(email)+'">'+
         '<button class="mc-btn" id="mcgo" type="button">確認コードを送る</button><p class="mc-err" role="alert">'+H(msg||(function(){try{var w=sessionStorage.getItem('mc.why');return w?'（前回、ログインが外れた理由）'+w:''}catch(e){return ''}})())+'</p>'+
         '<p class="mc-s">ログインすると、<a href="/legal.html#terms" target="_blank" rel="noopener">利用規約</a>と<a href="/legal.html#privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとみなします。</p>');
@@ -874,7 +874,11 @@ function loginUI(){
         try{await joinFamily(c,'child',n);sessionStorage.removeItem('mc.reload');done(sess)}
         catch(e){clearSession();busy(b,false);setErr(/family not found/i.test(e.message||'')?'コードが ちがうよ。もういちど みてね':errJa(e))}};
       $q('#mcml').onclick=function(){s1()}}
-    if(window.MC_BRAND==='child')k0();else s1()})}
+    function welcome(){
+      frame('<section class="mm-welcome"><div class="mm-sprig" aria-hidden="true">'+ '<svg viewBox="0 0 60 32" width="60" height="32" fill="none" stroke="#87916e" stroke-width="1.2"><path d="M10 28Q32 20 50 3M25 21Q9 20 15 9Q29 10 25 21M34 15Q29 2 42 3Q45 12 34 15M39 12Q52 20 56 8Q48 5 39 12"/></svg></div><h1 class="mm-wordmark">Mamitte</h1><p class="mm-sub">ママの手帳</p><div class="mm-portrait"><img src="portrait.svg" alt="お子さんの写真のイメージ"><svg viewBox="0 0 280 280" aria-hidden="true"><defs><path id="mmWelcomeArc" d="M28 142 A112 112 0 0 1 252 142"/></defs><text fill="#756b5e" font-size="13" letter-spacing="1.8"><textPath href="#mmWelcomeArc" startOffset="50%" text-anchor="middle">Mama’s little notebook</textPath></text></svg></div><p class="mm-copy">大切な毎日を、ひとつの手帳に。</p><button class="mc-btn" id="mmstart" type="button">はじめる</button><button class="mc-btn mc-alt" id="mmlogin" type="button">ログイン</button></section>');
+      $q('#mmstart').onclick=function(){s1()};$q('#mmlogin').onclick=function(){s1()};
+    }
+    if(window.MC_BRAND==='child')k0();else welcome()})}
 
 function familyUI(){
   return new Promise(function(done){
@@ -2559,5 +2563,13 @@ drawTabLabels();$('lg').addEventListener('click',()=>setTimeout(drawTabLabels,0)
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
 </script>
+<style id="mm-restoration">
+#mcov{background:#faf7ef;color:#514b40;color-scheme:light;--acc:#78865a;--ink:#514b40;--sub:#81796c;--line:#e9e3d6;--panel:#fffdf8;--onacc:#fff}
+#mcov .mc-wrap{max-width:420px;min-height:100%;padding:32px 26px 28px;background:url('leaves.webp') left 0 top 0/82px auto no-repeat,url('violet.webp') right 0 top 12px/84px auto no-repeat,url('violet2.webp') left 0 bottom 0/80px auto no-repeat;font-family:'Shippori Mincho',serif}
+#mcov .mc-wrap:has(.mm-welcome)>.mc-logo,#mcov .mc-wrap:has(.mm-wordmark)>.mc-logo{display:none}
+#mcov .mm-wordmark{font:400 68px/1.05 'Allura','Snell Roundhand',cursive;color:#514b40;margin:4px 0}
+.mm-sprig{height:32px;margin-top:12px}.mm-sub{letter-spacing:.2em;font-size:14px;margin:4px 0 18px}.mm-portrait{position:relative;width:min(280px,100%);aspect-ratio:1;margin:0 auto;background:url('violet2.webp') right bottom/65px auto no-repeat}.mm-portrait img{position:absolute;inset:16%;width:68%;height:68%;object-fit:cover;border-radius:43% 49% 45% 52% / 44% 48% 52% 56%}.mm-portrait svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mm-copy{margin:10px 0 24px;font-size:15px}.mm-welcome .mc-btn{border-radius:28px;font-weight:500}.mm-welcome .mc-alt{background:transparent;color:#65734e;border:1px solid #87916e}
+:root[data-pal="mamitte"] .hr-st{max-width:230px}:root[data-pal="mamitte"] .hr-card{background:url('violet.webp') left top/66px auto no-repeat}:root[data-pal="mamitte"] .hr-card::before{display:none}:root[data-pal="mamitte"] .hr-card::after{width:68px;height:90px}:root[data-pal="mamitte"] .tdbig{border-radius:12px;box-shadow:none;background:#fffdf8}:root[data-pal="mamitte"] .tdi{background:transparent;border-radius:0}:root[data-pal="mamitte"] .cal .cd2.s{background:#78865a;color:white}:root[data-pal="mamitte"] #tabnav button{font-weight:400}
+</style>
 </body>
 </html>
