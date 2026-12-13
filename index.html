@@ -411,26 +411,26 @@ svg.ico{width:1.2em;height:1.2em;vertical-align:-.22em;flex:none;display:inline-
 :root[data-pal="mamitte"] h1{font-size:clamp(38px,10vw,48px)}
 
 :root[data-pal="mamitte"] body{background-image:none;background-color:#faf6ef}
-:root[data-pal="mamitte"] .hr-card{background:#fffcf8 url('./violet.webp') left 8px top 12px/58px auto no-repeat;}
-:root[data-pal="mamitte"] .hr-card::after{content:"";position:absolute;right:8px;bottom:62px;width:60px;height:75px;background:url('./violet2.webp') center/contain no-repeat;pointer-events:none}
+:root[data-pal="mamitte"] .hr-card{background:#fffcf8 url('./violet-mama-clear.webp') left 8px top 12px/58px auto no-repeat;}
+:root[data-pal="mamitte"] .hr-card::after{content:"";position:absolute;right:8px;bottom:62px;width:60px;height:75px;background:url('./violet2-mama-clear.webp') center/contain no-repeat;pointer-events:none}
 :root[data-pal="mamitte"] .hr-fl{display:none}
-:root[data-pal="mamitte"] .top{background:url('./violet2.webp') right top/42px auto no-repeat}
+:root[data-pal="mamitte"] .top{background:url('./violet2-mama-clear.webp') right top/42px auto no-repeat}
 /* Approved floral notebook — mama palette only */
 :root[data-pal="mamitte"]{--bg:#faf7ef;--panel:#fdfaf4;--ink:#514b40;--sub:#81796c;--line:#e9e3d6;--acc:#78865a;--accsoft:#edf0df;--sage:#87966c}
 :root[data-pal="mamitte"] body{background:#faf7ef;font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:14px}
-:root[data-pal="mamitte"] main{max-width:480px;padding:12px 16px 96px;background:url('./violet.webp') left 4px bottom 85px/54px auto no-repeat,url('./violet2.webp') right 4px bottom 85px/56px auto no-repeat;min-height:100dvh}
+:root[data-pal="mamitte"] main{max-width:480px;padding:12px 16px 96px;background:url('./violet-mama-clear.webp') left 4px bottom 85px/54px auto no-repeat,url('./violet2-mama-clear.webp') right 4px bottom 85px/56px auto no-repeat;min-height:100dvh}
 :root[data-pal="mamitte"] .top{position:relative;justify-content:center;align-items:center;background:none;margin-bottom:4px}
 :root[data-pal="mamitte"] .top>div:first-child{width:100%}
 :root[data-pal="mamitte"] .brand{justify-content:center;gap:0;position:relative;padding-top:8px}
-:root[data-pal="mamitte"] .brand::before{content:'';position:absolute;top:0;left:calc(50% - 12px);width:24px;height:20px;background:url('./leaves.webp') center/contain no-repeat;mix-blend-mode:multiply;pointer-events:none}
+:root[data-pal="mamitte"] .brand::before{content:'';position:absolute;top:0;left:calc(50% - 12px);width:24px;height:20px;background:url('./leaves-mama-clear.webp') center/contain no-repeat;mix-blend-mode:multiply;pointer-events:none}
 :root[data-pal="mamitte"] .brand .logo{display:none}
 :root[data-pal="mamitte"] h1{font-size:38px;line-height:1.05;margin:5px 0 0}
 :root[data-pal="mamitte"] .date{text-align:center;margin:3px 0;font-size:11px}
 :root[data-pal="mamitte"] .topr{flex-direction:row;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
 :root[data-pal="mamitte"] .hr-card{background:transparent;border:0;box-shadow:none;padding:0 4px 8px;overflow:visible}
 :root[data-pal="mamitte"] .hr-card::before,:root[data-pal="mamitte"] .hr-card::after{content:'';position:absolute;width:55px;height:80px;pointer-events:none;mix-blend-mode:multiply;background-size:contain;background-repeat:no-repeat}
-:root[data-pal="mamitte"] .hr-card::before{left:0;top:14px;background-image:url('./violet.webp')}
-:root[data-pal="mamitte"] .hr-card::after{right:0;top:68px;bottom:auto;background-image:url('./violet2.webp')}
+:root[data-pal="mamitte"] .hr-card::before{left:0;top:14px;background-image:url('./violet-mama-clear.webp')}
+:root[data-pal="mamitte"] .hr-card::after{right:0;top:68px;bottom:auto;background-image:url('./violet2-mama-clear.webp')}
 :root[data-pal="mamitte"] .hr-st{max-width:205px;aspect-ratio:1/1}
 :root[data-pal="mamitte"] .mamitte-photo{width:70%;height:70%;clip-path:none;border-radius:42% 49% 44% 52% / 43% 48% 52% 55%}
 :root[data-pal="mamitte"] .mamitte-name{right:-4%;top:65%;font-size:1.9rem;font-weight:400}
@@ -1096,7 +1096,7 @@ let DBR=null,READY=false,shadow={},inflight=new Set(),tomb=new Set(),dirtyF=new 
 let goals=LS('hisho.goals.v1',[]);
 const save=()=>{sv('hisho.events.v1',ev);sv('hisho.kids.v1',kids);sv('hisho.weekly.v1',weekly);sv('hisho.checks.v1',checks);sv('hisho.links.v1',links);sv('hisho.lessons.v1',lessons);sv('hisho.people.v1',people);sv('hisho.hosp.v1',hosp);markDirty();syncDB()};
 const $=id=>document.getElementById(id);
-try{document.documentElement.setAttribute('data-mamitte-theme',window.MC_BRAND==='papa'?'papa':window.MC_BRAND==='child'?'kids':'mama');let _p=LS('hisho.pal','mamitte');if(!LS('hisho.pal3',0)){_p='mamitte';sv('hisho.pal',_p);sv('hisho.pal3',1)}if(['mamitte','marble','cork','concrete','navy','pinkbeige','sakura','mint','sky','lemon','lavender'].indexOf(_p)<0)_p='mamitte';document.documentElement.setAttribute('data-pal',_p)}catch(e){}
+try{document.documentElement.setAttribute('data-mamitte-theme',window.MC_BRAND==='papa'?'papa':window.MC_BRAND==='child'?'kids':'mama');let _p=LS('hisho.pal','mamitte');if(!LS('hisho.pal3',0)){_p='mamitte';sv('hisho.pal',_p);sv('hisho.pal3',1)}if(['mamitte','marble','cork','concrete','navy','pinkbeige','sakura','mint','sky','lemon','lavender'].indexOf(_p)<0)_p='mamitte';sv('hisho.pal','mamitte');document.documentElement.setAttribute('data-pal','mamitte')}catch(e){}
 const T={
 ja:{title:'Mamitte',ph:'例：明日15時から1時間 太郎の遠足',add:'追加',all:'みんな',chips:['明日15時から1時間 打ち合わせ','来週月曜 10時半 歯医者','12/20 19時 忘年会'],
 greet:['おはようございます。今日も自分のペースで無理せずいこうね。','こんにちは。ぼちぼちいこうね。','お疲れさま。今日もよくがんばったね。'],soonN:ti=>`お疲れさま。次の『${ti}』まであと少しだから、そろそろ移動の準備をしておこっか。`,freeNow:'このあと1時間くらいまとまった空き時間がありそう！ちょっと一息つけるね。',noToday:'今日の予定はありません。',allDone:'今日の予定はすべて完了です。',
@@ -2117,11 +2117,10 @@ function drawPal(){let cur=LS('hisho.pal','mamitte');if(!PALS.some(p=>p[0]===cur
   $('pal').innerHTML=PALS.map(p=>'<button style="--sw:var(--img-'+p[0]+') center/cover" aria-pressed="'+(cur===p[0])+'" aria-label="'+p[lang==='ja'?2:3]+'" title="'+p[lang==='ja'?2:3]+'" onclick="setPal(\''+p[0]+'\')"></button>').join('');
   try{drawLook()}catch(e){}}
 function drawLook(){const el=$('lookSec');if(!el)return;let cur=LS('hisho.pal','mamitte');if(!PALS.some(p=>p[0]===cur))cur='mamitte';const ic=icoMode(),ja=lang==='ja';
-  el.innerHTML='<b>🎨 '+(ja?'見た目':'Look')+'</b><p class="hint" style="margin:6px 0">'+(ja?'背景とアイコンを選べます。あとからいつでも変えられます。アプリにしたあとも、この設定画面から変更できます。':'Pick a background and icon style. You can change them any time, also in the app.')+'</p><p class="hint" style="margin:4px 0"><b>'+(ja?'背景':'Background')+'</b></p><div class="lkg">'+
-  PALS.map(p=>'<button type="button" class="lkb" style="background-image:var(--img-'+p[0]+')" aria-pressed="'+(cur===p[0])+'" onclick="setPal(\''+p[0]+'\')"><span>'+p[ja?2:3]+'</span></button>').join('')+'</div><p class="hint" style="margin:8px 0 4px"><b>'+(ja?'メニューのアイコン':'Menu icons')+'</b></p><div class="kr">'+
+  el.innerHTML='<b>🎨 '+(ja?'見た目':'Look')+'</b><p class="hint" style="margin:8px 0 4px"><b>'+(ja?'メニューのアイコン':'Menu icons')+'</b></p><div class="kr">'+
   [['mamitte',ja?'マミッテ':'Mamitte',TAB_MAMI],['cute',ja?'かわいい':'Cute',TAB_CUTE],['plain',ja?'ふつう':'Plain',TAB_PLAIN]].map(x=>'<button type="button" class="lki" aria-pressed="'+(ic===x[0])+'" onclick="setIco(\''+x[0]+'\')"><span class="pv">'+Object.keys(TAB_PLAIN).map(k=>x[0]==='plain'?'<em>'+x[2][k]+'</em>':x[2][k]).join('')+'</span>'+x[1]+'</button>').join('')+'</div>'}
 window.setIco=k=>{sv('hisho.ico',k);const nv=$('tabnav');if(nv){nv.classList.toggle('plain',k==='plain');nv.querySelectorAll('button').forEach(b=>{b.firstChild.innerHTML=tabIco(b.dataset.t)})}drawLook()};
-window.setPal=k=>{sv('hisho.pal',k);document.documentElement.setAttribute('data-pal',k);drawPal()};
+window.setPal=k=>{sv('hisho.pal','mamitte');document.documentElement.setAttribute('data-pal','mamitte');drawPal()};
 const safeImg=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u||'')?u:'';
 const kidAv=(k,z)=>{const u=safeImg(PH[k.id]);return u?'<img class="av" alt="" style="width:'+(z||36)+'px;height:'+(z||36)+'px" src="'+u+'">':''};
 async function photoData(f,side,square,q){const bm=await createImageBitmap(f);let sx=0,sy=0,sw=bm.width,sh=bm.height;if(square){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}
@@ -2565,11 +2564,11 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <style id="mm-restoration">
 #mcov{background:#faf7ef;color:#514b40;color-scheme:light;--acc:#78865a;--ink:#514b40;--sub:#81796c;--line:#e9e3d6;--panel:#fffdf8;--onacc:#fff}
-#mcov .mc-wrap{max-width:420px;min-height:100%;padding:32px 26px 28px;background:url('leaves.webp') left 0 top 0/82px auto no-repeat,url('violet.webp') right 0 top 12px/84px auto no-repeat,url('violet2.webp') left 0 bottom 0/80px auto no-repeat;font-family:'Shippori Mincho',serif}
+#mcov .mc-wrap{max-width:420px;min-height:100%;padding:32px 26px 28px;background:url('leaves-mama-clear.webp') left 0 top 0/82px auto no-repeat,url('violet-mama-clear.webp') right 0 top 12px/84px auto no-repeat,url('violet2-mama-clear.webp') left 0 bottom 0/80px auto no-repeat;font-family:'Shippori Mincho',serif}
 #mcov .mc-wrap:has(.mm-welcome)>.mc-logo,#mcov .mc-wrap:has(.mm-wordmark)>.mc-logo{display:none}
 #mcov .mm-wordmark{font:400 68px/1.05 'Allura','Snell Roundhand',cursive;color:#514b40;margin:4px 0}
-.mm-sprig{height:32px;margin-top:12px}.mm-sub{letter-spacing:.2em;font-size:14px;margin:4px 0 18px}.mm-portrait{position:relative;width:min(280px,100%);aspect-ratio:1;margin:0 auto;background:url('violet2.webp') right bottom/65px auto no-repeat}.mm-portrait img{position:absolute;inset:16%;width:68%;height:68%;object-fit:cover;border-radius:43% 49% 45% 52% / 44% 48% 52% 56%}.mm-portrait svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mm-copy{margin:10px 0 24px;font-size:15px}.mm-welcome .mc-btn{border-radius:28px;font-weight:500}.mm-welcome .mc-alt{background:transparent;color:#65734e;border:1px solid #87916e}
-:root[data-pal="mamitte"] .hr-st{max-width:230px}:root[data-pal="mamitte"] .hr-card{background:url('violet.webp') left top/66px auto no-repeat}:root[data-pal="mamitte"] .hr-card::before{display:none}:root[data-pal="mamitte"] .hr-card::after{width:68px;height:90px}:root[data-pal="mamitte"] .tdbig{border-radius:12px;box-shadow:none;background:#fffdf8}:root[data-pal="mamitte"] .tdi{background:transparent;border-radius:0}:root[data-pal="mamitte"] .cal .cd2.s{background:#78865a;color:white}:root[data-pal="mamitte"] #tabnav button{font-weight:400}
+.mm-sprig{height:32px;margin-top:12px}.mm-sub{letter-spacing:.2em;font-size:14px;margin:4px 0 18px}.mm-portrait{position:relative;width:min(280px,100%);aspect-ratio:1;margin:0 auto;background:url('violet2-mama-clear.webp') right bottom/65px auto no-repeat}.mm-portrait img{position:absolute;inset:16%;width:68%;height:68%;object-fit:cover;border-radius:43% 49% 45% 52% / 44% 48% 52% 56%}.mm-portrait svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mm-copy{margin:10px 0 24px;font-size:15px}.mm-welcome .mc-btn{border-radius:28px;font-weight:500}.mm-welcome .mc-alt{background:transparent;color:#65734e;border:1px solid #87916e}
+:root[data-pal="mamitte"] .hr-st{max-width:230px}:root[data-pal="mamitte"] .hr-card{background:url('violet-mama-clear.webp') left top/66px auto no-repeat}:root[data-pal="mamitte"] .hr-card::before{display:none}:root[data-pal="mamitte"] .hr-card::after{width:68px;height:90px}:root[data-pal="mamitte"] .tdbig{border-radius:12px;box-shadow:none;background:#fffdf8}:root[data-pal="mamitte"] .tdi{background:transparent;border-radius:0}:root[data-pal="mamitte"] .cal .cd2.s{background:#78865a;color:white}:root[data-pal="mamitte"] #tabnav button{font-weight:400}
 </style>
 </body>
 </html>
