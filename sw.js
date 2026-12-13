@@ -1,5 +1,5 @@
 /* Mamitte service worker v20261114: 画面(HTML)は常に最新を取りにいく */
-const V='mamitte-v20261212c';
+const V='mamitte-v20261204b';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
   for(const k of await caches.keys())await caches.delete(k);
